@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title><%= product.name %> - Product Details</title>
+    <link href="/vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
+    <link href="/css/sb-admin-2.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-md-6">
+                <img src="/uploads/products/<%= product.image %>" alt="<%= product.name %>" style="width:100%;max-height:400px;object-fit:contain;background:#f8f9fc;">
+            </div>
+            <div class="col-md-6">
+                <h1><%= product.name %></h1>
+                <h5 class="text-muted">Category: <%= product.category ? product.category.name : 'N/A' %></h5>
+                <p class="mt-4"><%= product.description %></p>
+            </div>
+        </div>
+    </div>
+    <script src="/vendor/jquery/jquery.min.js"></script>
+    <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/sb-admin-2.min.js"></script>
+</body>
+</html>

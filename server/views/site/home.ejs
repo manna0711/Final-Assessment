@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home - Products</title>
+    <link href="/vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
+    <link href="/css/sb-admin-2.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <a class="navbar-brand" href="/">My Shop</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/admin/dashboard">Admin Dashboard</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <div class="container mt-5">
+        <h1 class="mb-4">All Products</h1>
+        <form method="GET" action="/">
+            <div class="form-row align-items-end mb-4">
+                <div class="col-md-4">
+                    <label for="category">Filter by Category</label>
+                    <select name="category" id="category" class="form-control">
+                        <option value="">All Categories</option>
+                        <% categories.forEach(function(cat) { %>
+                            <option value="<%= cat._id %>" <%= selectedCategory == cat._id ? 'selected' : '' %>><%= cat.name %></option>
+                        <% }) %>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="search">Search</label>
+                    <input type="text" name="search" id="search" class="form-control" value="<%= search || '' %>" placeholder="Product name or description">
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">Filter</button>
+                </div>
+            </div>
+        </form>
+        <div class="row">
+            <% if (products && products.length) { %>
+                <% products.forEach(function(product) { %>
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100">
+                            <a href="/product/<%= product.slug %>">
+                                <img src="/uploads/products/<%= product.image %>" class="card-img-top" alt="<%= product.name %>" style="height:200px;width:100%;object-fit:contain;background:#f8f9fc;">
+                            </a>
+                            <div class="card-body">
+                                <h5 class="card-title"><a href="/product/<%= product.slug %>"><%= product.name %></a></h5>
+                                <p class="card-text"><strong>Category:</strong> <%= product.category ? product.category.name : 'N/A' %></p>
+                                <a href="/product/<%= product.slug %>" class="btn btn-outline-primary btn-sm">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <div class="col-12"><div class="alert alert-info">No products found.</div></div>
+            <% } %>
+        </div>
+    </div>
+    <script src="/vendor/jquery/jquery.min.js"></script>
+    <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/sb-admin-2.min.js"></script>
+</body>
+</html>
